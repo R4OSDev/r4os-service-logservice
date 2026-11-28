@@ -2,8 +2,8 @@ const std = @import("std");
 
 /// Eigenstaendiger Bau aus dem Manifest.
 ///
-/// `zig build` erzeugt das Modul allein aus diesem Verzeichnis, ohne den Rest
-/// von R4OS. Die Datei zeigt nur auf module.R4MF - Name, Klasse, Quellen,
+/// Der Projektstarter bindet das lokal konfigurierte SDK ein.
+/// Das Manifest beschreibt Name, Klasse, Quellen,
 /// Ziel, Imports und Metadaten stehen dort und nirgends sonst.
 pub fn build(b: *std.Build) void {
     const sdk_build = b.lazyImport(@This(), "r4os_sdk") orelse return;
